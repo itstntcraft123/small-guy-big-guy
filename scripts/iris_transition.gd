@@ -42,8 +42,7 @@ func _process(_delta: float) -> void:
 		_mat.set_shader_parameter("center", _target.get_global_transform_with_canvas().origin)
 
 func _ready() -> void:
-	layer = 100
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 1
 	_color = COLORS.pick_random()
 	
 	var shader := Shader.new()
