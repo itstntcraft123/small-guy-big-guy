@@ -109,9 +109,9 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if _is_squished():
-		die()
-		return
+	#if _is_squished():
+		#die()
+		#return
 	
 	standing_on = null
 	for i in get_slide_collision_count():
@@ -156,9 +156,10 @@ func _is_pinned_by_riding_platform(delta: float) -> bool:
 		return false  # platform isn't moving up
 	var col := KinematicCollision2D.new()
 	# distance the platform will carry us this frame, plus a small margin
-	var motion := Vector2(0, pv.y * delta - 2.0)
+	var motion := Vector2(0, pv.y * delta)
 	if test_move(global_transform, motion, col):
-		return _is_static_solid(col.get_collider())
+		if col.get_remainder().length() > 1.0 and _is_static_solid(col.get_collider()):
+			return true
 	return false
 
 func _is_squished() -> bool:
@@ -181,18 +182,31 @@ func _is_squished() -> bool:
 	return false
 
 func _is_crushed() -> bool:
-	for dir in [Vector2.UP, Vector2.LEFT]:
-		var a := KinematicCollision2D.new()
-		var b := KinematicCollision2D.new()
-		if not (test_move(global_transform, dir * 2.0, a) and test_move(global_transform, -dir * 2.0, b)):
-			continue
-		var ca := a.get_collider()
-		var cb := b.get_collider()
-		if ca is Player or cb is Player: 
-			continue
-		if _is_mover(ca) or _is_mover(cb):
+	var space := get_world_2d().direct_space_state
+	var probe := RectangleShape2D.new()
+	probe.size = shape.shape.size * shape.scale - Vector2(4,4)
+	
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = probe
+	q.transform = Transform2D(0.0, shape.global_position)
+	q.collision_mask = 0xFFFFFFFF
+	q.exclude = [get_rid()]
+	
+	var inside_mover := false
+	for hit in space.intersect_shape(q, 8):
+		if _is_mover(hit.collider):
+			inside_mover = true
+			break
+	
+	if not inside_mover:
+		return false
+	
+	for dir in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		var c := KinematicCollision2D.new()
+		if test_move(global_transform, dir * 1.0, c) and _is_static_solid(c.get_collider()):
 			return true
 	return false
+	
 
 func _is_mover(c: Object) -> bool:
 	return c is Node and c.is_in_group("moving_platform")
