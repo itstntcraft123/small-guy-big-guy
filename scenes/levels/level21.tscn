@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bi0nb5x6oanyb" path="res://scenes/objects/portal.tscn" id="3_6wnbf"]
 [ext_resource type="PackedScene" uid="uid://cxwxhs8g18clk" path="res://scenes/objects/door.tscn" id="4_6wnbf"]
 [ext_resource type="PackedScene" uid="uid://dwpvb7swdbvug" path="res://scenes/objects/lever.tscn" id="5_iyknm"]
-[ext_resource type="Texture2D" uid="uid://rxdgjqa0rj0x" path="res://sprites/autotile/tileplaceholder13tile-autotile.png" id="5_wclgm"]
 
 [node name="Game" unique_id=2126916218 instance=ExtResource("1_5px8r")]
 position = Vector2(-2, -2)
@@ -32,7 +31,8 @@ color = Color(0.53850925, 0.5635503, 0.17774218, 1)
 
 [node name="MovingPlatform6" parent="." index="7" unique_id=1668149221 instance=ExtResource("2_uwxly")]
 position = Vector2(-624, 272)
-texture = ExtResource("5_wclgm")
+atlas_start = Vector2i(0, 3)
+length = 1
 travel = Vector2(99999, 0)
 duration = 120.0
 
@@ -273,18 +273,28 @@ inverted = true
 
 [node name="MovingPlatform2" parent="." index="44" unique_id=1797525376 instance=ExtResource("2_uwxly")]
 position = Vector2(-592, 272)
+length = 1
 travel = Vector2(99999, 0)
 duration = 120.0
 
 [node name="MovingPlatform3" parent="." index="45" unique_id=522234588 instance=ExtResource("2_uwxly")]
 position = Vector2(-560, 272)
+length = 1
 travel = Vector2(99999, 0)
 duration = 120.0
 
-[node name="MovingPlatform4" parent="." index="46" unique_id=459378420 instance=ExtResource("2_uwxly")]
+[node name="MovingPlatform5" parent="." index="46" unique_id=480596936 instance=ExtResource("2_uwxly")]
 position = Vector2(-528, 272)
+length = 1
 travel = Vector2(99999, 0)
 duration = 120.0
 
-[node name="Portal" parent="." index="47" unique_id=773000940 instance=ExtResource("3_6wnbf")]
+[node name="MovingPlatform4" parent="." index="47" unique_id=459378420 instance=ExtResource("2_uwxly")]
+position = Vector2(-496, 272)
+atlas_start = Vector2i(2, 3)
+length = 1
+travel = Vector2(99999, 0)
+duration = 120.0
+
+[node name="Portal" parent="." index="48" unique_id=773000940 instance=ExtResource("3_6wnbf")]
 position = Vector2(3120, 112)
