@@ -25,6 +25,7 @@ func restart_level() -> void:
 	
 func _ready() -> void:
 	reset_timer()
+	Save.load_game()
 
 func _process(_delta: float) -> void:
 	Utils.in_game = true

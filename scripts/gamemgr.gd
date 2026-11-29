@@ -5,8 +5,10 @@ var level: int = 1
 
 func _ready() -> void:
 	levels.sort_custom(func(a, b): return a.naturalnocasecmp_to(b) < 0)
+
+func start() -> void:
 	Save.load_progress()
-	Save.save_progress()
+	load_current_level()
 
 func load_current_level() -> void:
 	load_level(level)
@@ -14,7 +16,6 @@ func load_current_level() -> void:
 func next_level() -> void:
 	level += 1
 	Save.delete_game_save()
-	Save.save_progress()
 	load_current_level()
 
 func load_level(level_num: int):

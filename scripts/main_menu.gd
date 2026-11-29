@@ -57,7 +57,7 @@ func _play_intro() -> void:
 func _on_select_menu_button_selected(item: Control) -> void:
 	match item.name:
 		"Play":
-			Gamemgr.load_current_level()
+			Gamemgr.start()
 		"Options":
 			add_child(options_menu.instantiate())
 			$MarginContainer.hide()
