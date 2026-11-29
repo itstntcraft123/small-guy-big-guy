@@ -8,9 +8,6 @@
 [ext_resource type="StyleBox" uid="uid://ccc5jxpuj5cl2" path="res://themes/focused_style_box_flat.tres" id="5_xlvsl"]
 [ext_resource type="StyleBox" uid="uid://chlt6j10vfo0r" path="res://themes/regular_style_box_flat.tres" id="6_3icey"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3icey"]
-content_margin_right = 50.0
-
 [node name="Backups" type="Control" unique_id=1585092821]
 layout_mode = 3
 anchors_preset = 15
@@ -42,9 +39,9 @@ theme_override_font_sizes/font_size = 96
 text = "Backups"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1492084738]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_3icey")
 
 [node name="BackupsList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=822611826]
 unique_name_in_owner = true

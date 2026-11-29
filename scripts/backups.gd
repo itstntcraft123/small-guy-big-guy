@@ -4,11 +4,16 @@ extends Control
 @export var backup_scene: PackedScene
 var index := 0:
 	set(value):
-		%BackupsList.get_children()[index].add_theme_stylebox_override("panel", regular_stylebox)
+		var children := %BackupsList.get_children()
+		if index < children.size():
+			children[index].add_theme_stylebox_override("panel", regular_stylebox)
 		index = value
-		%BackupsList.get_children()[index].add_theme_stylebox_override("panel", focused_stylebox)
+		if index < children.size():
+			children[index].add_theme_stylebox_override("panel", focused_stylebox)
+			%ScrollContainer.ensure_control_visible(children[index])
 @export var focused_stylebox: StyleBox
 @export var regular_stylebox: StyleBox
+var backups_list := Save.list_backups()
 
 func exit() -> void:
 	$"../MarginContainer".show()
@@ -17,7 +22,8 @@ func exit() -> void:
 
 func _input(event: InputEvent) -> void:
 	var dir = -1 if event.is_action_pressed("ui_up") else int(event.is_action_pressed("ui_down"))
-	index = wrapi(index + dir, 0, %BackupsList.get_children().size())
+	if dir != 0:
+		index = wrapi(index + dir, 0, %BackupsList.get_children().size())
 	
 	if event.is_action_pressed("click"):
 		var hovered := get_viewport().gui_get_hovered_control()
@@ -32,8 +38,10 @@ func _ready() -> void:
 
 func reload() -> void:
 	for child in %BackupsList.get_children():
+		%BackupsList.remove_child(child)
 		child.queue_free()
-	for backup in Save.list_backups():
+	backups_list = Save.list_backups()
+	for backup in backups_list:
 		var inst_scene := backup_scene.instantiate()
 		inst_scene.get_node(^"%Name").text = backup.get("name", "Backup")
 		var date := Time.get_datetime_dict_from_unix_time(backup.get("unix", 0) + Time.get_time_zone_from_system().bias * 60)
@@ -54,11 +62,14 @@ func reload() -> void:
 		if backup.get("level"):
 			parameters.text += "Level Progress"
 		%BackupsList.add_child(inst_scene)
+	index = 0
 
 func _on_options_list_button_selected(item: Control) -> void:
 	match item.name:
 		"Back":
 			exit()
+		"Load":
+			pass
 		"Create":
 			add_child(new_backup_scene.instantiate())
 			$MarginContainer.hide()

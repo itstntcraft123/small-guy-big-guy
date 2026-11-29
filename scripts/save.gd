@@ -159,6 +159,7 @@ func list_backups() -> Array[Dictionary]:
 		var txt := BACKUPS_DIR + zip.trim_suffix(".zip") + ".txt"
 		if FileAccess.file_exists(txt):
 			var dict := Utils.config_path_to_dict(txt, "Metadata")
+			dict["filename"] = zip
 			if !dict.is_empty():
 				result.append(dict)
 		else:
@@ -176,6 +177,7 @@ func list_backups() -> Array[Dictionary]:
 			config.save(txt)
 			
 			var dict := Utils.configfile_to_dict(config, "Metadata")
+			dict["filename"] = zip
 			if !dict.is_empty():
 				result.append(dict)
 	
