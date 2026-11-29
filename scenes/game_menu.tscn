@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqpupgu43dttv"]
 
-[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://theme.tres" id="1_qdaa4"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_qdaa4"]
 [ext_resource type="PackedScene" uid="uid://tqnkx31t63uf" path="res://scenes/options_menu.tscn" id="2_mw6r2"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="2_vrsc2"]
 [ext_resource type="Script" uid="uid://de5d48h5t6gsq" path="res://scripts/game_menu.gd" id="2_ysvk1"]

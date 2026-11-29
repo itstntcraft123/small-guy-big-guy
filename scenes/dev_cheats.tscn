@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d232qdsn1jvl0"]
 
-[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://theme.tres" id="1_oun6a"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_oun6a"]
 [ext_resource type="Script" uid="uid://bmqijwc75u141" path="res://scripts/dev_cheats.gd" id="2_8y7u8"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="2_jpxo1"]
 

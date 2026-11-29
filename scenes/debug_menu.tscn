@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://io2cdsjc7ao6"]
 
-[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://theme.tres" id="1_7bace"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_7bace"]
 [ext_resource type="Script" uid="uid://drh4hll5dki0i" path="res://scripts/debug_menu.gd" id="2_7bace"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="3_unqbv"]
 
 [node name="DebugMenu" type="MarginContainer" unique_id=1044473709]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2

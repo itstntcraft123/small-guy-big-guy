@@ -1,14 +1,7 @@
 [gd_scene format=3 uid="uid://bc0qmcvvad0v3"]
 
-[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://theme.tres" id="1_g6xvk"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6xvk"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_g6xvk"]
+[ext_resource type="StyleBox" uid="uid://chlt6j10vfo0r" path="res://themes/regular_style_box_flat.tres" id="2_axb11"]
 
 [node name="Backup" type="PanelContainer" unique_id=1320547164]
 anchors_preset = 5
@@ -18,8 +11,9 @@ offset_left = -400.0
 offset_right = 400.0
 offset_bottom = 90.0
 grow_horizontal = 2
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_g6xvk")
-theme_override_styles/panel = SubResource("StyleBoxFlat_g6xvk")
+theme_override_styles/panel = ExtResource("2_axb11")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=313231180]
 layout_mode = 2

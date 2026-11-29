@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bia54xe3r51ev"]
 
-[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://theme.tres" id="1_f6ggr"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_f6ggr"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="2_cddtr"]
 [ext_resource type="Script" uid="uid://c6mjy8jrp3dm7" path="res://scripts/backups.gd" id="2_giwxd"]
 [ext_resource type="PackedScene" uid="uid://blvwnqdxumg5o" path="res://scenes/new_backup.tscn" id="3_fr0py"]
 [ext_resource type="PackedScene" uid="uid://bc0qmcvvad0v3" path="res://scenes/backup.tscn" id="4_t1i5m"]
+[ext_resource type="StyleBox" uid="uid://ccc5jxpuj5cl2" path="res://themes/focused_style_box_flat.tres" id="5_xlvsl"]
+[ext_resource type="StyleBox" uid="uid://chlt6j10vfo0r" path="res://themes/regular_style_box_flat.tres" id="6_3icey"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3icey"]
+content_margin_right = 50.0
 
 [node name="Backups" type="Control" unique_id=1585092821]
 layout_mode = 3
@@ -17,6 +22,8 @@ theme = ExtResource("1_f6ggr")
 script = ExtResource("2_giwxd")
 new_backup_scene = ExtResource("3_fr0py")
 backup_scene = ExtResource("4_t1i5m")
+focused_stylebox = ExtResource("5_xlvsl")
+regular_stylebox = ExtResource("6_3icey")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2043531575]
 layout_mode = 1
@@ -37,12 +44,14 @@ text = "Backups"
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1492084738]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3icey")
 
 [node name="BackupsList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=822611826]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 12
 
 [node name="OptionsList" parent="MarginContainer/VBoxContainer" unique_id=543663428 instance=ExtResource("2_cddtr")]
 layout_mode = 2
