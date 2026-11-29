@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bwoptb407y16w" path="res://scenes/game.tscn" id="1_8at7w"]
 [ext_resource type="PackedScene" uid="uid://bi0nb5x6oanyb" path="res://scenes/objects/portal.tscn" id="2_ft1kv"]
 [ext_resource type="PackedScene" uid="uid://c7we4uuf3g5jb" path="res://scenes/objects/moving_platform.tscn" id="3_346us"]
-[ext_resource type="Texture2D" uid="uid://by1lmpl82syon" path="res://sprites/tileplaceholder13tile.png" id="4_v53lp"]
 [ext_resource type="PackedScene" uid="uid://boeiut3vvglmq" path="res://scenes/objects/presetButtons/small_button.tscn" id="5_v53lp"]
 [ext_resource type="PackedScene" uid="uid://cxwxhs8g18clk" path="res://scenes/objects/door.tscn" id="6_58daj"]
 [ext_resource type="PackedScene" uid="uid://cfuoai66ktlsi" path="res://scenes/objects/presetButtons/big_button.tscn" id="7_lctfh"]
@@ -27,7 +26,6 @@ position = Vector2(584, 48)
 
 [node name="MovingPlatform" parent="." index="6" unique_id=480596936 instance=ExtResource("3_346us")]
 position = Vector2(480, 440)
-texture = ExtResource("4_v53lp")
 travel = Vector2(0, -999)
 duration = 59.0
 
