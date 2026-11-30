@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://5lkwwvoturgp"]
+
+[ext_resource type="Script" uid="uid://doykif72smtup" path="res://scripts/options_menu.gd" id="1_jg7fo"]
+[ext_resource type="PackedScene" uid="uid://io2cdsjc7ao6" path="res://scenes/debug_menu.tscn" id="2_8ssq3"]
+[ext_resource type="PackedScene" uid="uid://bia54xe3r51ev" path="res://scenes/backups.tscn" id="3_gtwqj"]
+[ext_resource type="PackedScene" uid="uid://d232qdsn1jvl0" path="res://scenes/dev_cheats.tscn" id="4_6shb0"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="5_sht0o"]
+[ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="6_hj6jg"]
+[ext_resource type="PackedScene" uid="uid://c358ma2blmwr7" path="res://scenes/arrow.tscn" id="7_cialm"]
+[ext_resource type="Texture2D" uid="uid://crsdifxp57evn" path="res://sprites/arrow.png" id="8_2ro0w"]
+
+[node name="OptionsMenu" type="Control" unique_id=221413966]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jg7fo")
+debug_options = ExtResource("2_8ssq3")
+backups = ExtResource("3_gtwqj")
+dev_cheats = ExtResource("4_6shb0")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1044473709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_sht0o")
+theme_override_constants/margin_left = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1374439801]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2011689184]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1268723800]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Debug Options"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1088985844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+follow_focus = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1377343716]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer" unique_id=543663428 instance=ExtResource("6_hj6jg")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Cheats" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1202402734]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "dev cheats"
+alignment = 0
+
+[node name="Arrow" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Cheats" unique_id=100825024 instance=ExtResource("7_cialm")]
+layout_mode = 0
+offset_left = 900.0
+offset_right = 943.0
+
+[node name="Source" type="LinkButton" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1854103576]
+layout_mode = 2
+focus_mode = 2
+text = "view source"
+underline = 2
+uri = "https://github.com/itstntcraft123/small-guy-big-guy"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Source" unique_id=1052529247]
+texture_filter = 1
+layout_mode = 0
+offset_left = 886.0
+offset_top = 22.5
+offset_right = 938.0
+offset_bottom = 74.5
+texture = ExtResource("8_2ro0w")
+
+[node name="Debug" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1568388223]
+unique_name_in_owner = true
+layout_mode = 2
+text = "debug toggles"
+alignment = 0
+
+[node name="Arrow" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Debug" unique_id=1887470087 instance=ExtResource("7_cialm")]
+layout_mode = 0
+offset_left = 900.0
+offset_right = 943.0
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=56632280]
+layout_mode = 2
+text = "back"
+alignment = 0
+
+[connection signal="button_selected" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" to="." method="_on_select_menu_button_selected"]

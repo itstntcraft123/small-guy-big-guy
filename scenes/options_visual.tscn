@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bvj7hflf3xxd"]
+
+[ext_resource type="Script" uid="uid://doykif72smtup" path="res://scripts/options_menu.gd" id="1_7pu2l"]
+[ext_resource type="PackedScene" uid="uid://io2cdsjc7ao6" path="res://scenes/debug_menu.tscn" id="2_5iif5"]
+[ext_resource type="PackedScene" uid="uid://bia54xe3r51ev" path="res://scenes/backups.tscn" id="3_u41kf"]
+[ext_resource type="PackedScene" uid="uid://d232qdsn1jvl0" path="res://scenes/dev_cheats.tscn" id="4_nurvs"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="5_wjxwp"]
+[ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="6_q7h61"]
+
+[node name="OptionsMenu" type="Control" unique_id=221413966]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7pu2l")
+debug_options = ExtResource("2_5iif5")
+backups = ExtResource("3_u41kf")
+dev_cheats = ExtResource("4_nurvs")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1044473709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_wjxwp")
+theme_override_constants/margin_left = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1374439801]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2011689184]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1268723800]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Video Options"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1088985844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+follow_focus = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1377343716]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer" unique_id=543663428 instance=ExtResource("6_q7h61")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fullscreen" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=531943641]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ToggleButton"
+toggle_mode = true
+text = "fullscreen: off"
+alignment = 0
+
+[node name="Vsync" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=271709814]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ToggleButton"
+toggle_mode = true
+text = "vsync: off"
+alignment = 0
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=56632280]
+layout_mode = 2
+text = "back"
+alignment = 0
+
+[connection signal="button_selected" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" to="." method="_on_select_menu_button_selected"]

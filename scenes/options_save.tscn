@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://c0roryvgxna5m"]
+
+[ext_resource type="Script" uid="uid://doykif72smtup" path="res://scripts/options_menu.gd" id="1_ym5cq"]
+[ext_resource type="PackedScene" uid="uid://io2cdsjc7ao6" path="res://scenes/debug_menu.tscn" id="2_1gwwc"]
+[ext_resource type="PackedScene" uid="uid://bia54xe3r51ev" path="res://scenes/backups.tscn" id="3_qg5bd"]
+[ext_resource type="PackedScene" uid="uid://d232qdsn1jvl0" path="res://scenes/dev_cheats.tscn" id="4_3jxv7"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="5_eqwia"]
+[ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="6_fglwq"]
+[ext_resource type="PackedScene" uid="uid://c358ma2blmwr7" path="res://scenes/arrow.tscn" id="7_q1dp8"]
+
+[node name="OptionsMenu" type="Control" unique_id=221413966]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ym5cq")
+debug_options = ExtResource("2_1gwwc")
+backups = ExtResource("3_qg5bd")
+dev_cheats = ExtResource("4_3jxv7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1044473709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_eqwia")
+theme_override_constants/margin_left = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1374439801]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2011689184]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1268723800]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Save Options"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1088985844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+follow_focus = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1377343716]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer" unique_id=543663428 instance=ExtResource("6_fglwq")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaveInLevel" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=472504436]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ToggleButton"
+toggle_mode = true
+text = "save inside level: off"
+alignment = 0
+
+[node name="SaveSpeed" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=483443534]
+layout_mode = 2
+focus_mode = 2
+mouse_filter = 0
+text = "autosave speed"
+
+[node name="SaveSpeedSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/SaveSpeed" unique_id=389701017]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 700.0
+offset_right = 842.0
+offset_bottom = 81.0
+focus_mode = 1
+max_value = 10000.0
+rounded = true
+alignment = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/SaveSpeed/SaveSpeedSpinBox" unique_id=790592582]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -36.5
+offset_right = 128.0
+offset_bottom = 36.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "secs"
+
+[node name="Backups" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=450569297]
+unique_name_in_owner = true
+layout_mode = 2
+text = "backups"
+alignment = 0
+
+[node name="Arrow" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Backups" unique_id=1582219137 instance=ExtResource("7_q1dp8")]
+layout_mode = 0
+offset_left = 900.0
+offset_right = 943.0
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=56632280]
+layout_mode = 2
+text = "back"
+alignment = 0
+
+[connection signal="button_selected" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" to="." method="_on_select_menu_button_selected"]

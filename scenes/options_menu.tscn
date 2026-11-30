@@ -6,8 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bia54xe3r51ev" path="res://scenes/backups.tscn" id="3_k61yy"]
 [ext_resource type="PackedScene" uid="uid://io2cdsjc7ao6" path="res://scenes/debug_menu.tscn" id="3_lfjc7"]
 [ext_resource type="PackedScene" uid="uid://d232qdsn1jvl0" path="res://scenes/dev_cheats.tscn" id="4_7txom"]
-[ext_resource type="PackedScene" uid="uid://c358ma2blmwr7" path="res://scenes/arrow.tscn" id="5_3xsyx"]
-[ext_resource type="Texture2D" uid="uid://crsdifxp57evn" path="res://sprites/arrow.png" id="5_dhn0l"]
 
 [node name="OptionsMenu" type="Control" unique_id=221413966]
 layout_mode = 3
@@ -64,127 +62,25 @@ theme_override_constants/margin_bottom = 0
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Cheats" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1202402734]
-unique_name_in_owner = true
-visible = false
+[node name="Visual" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1932517012]
 layout_mode = 2
-text = "dev cheats"
+text = "visual settings"
 alignment = 0
 
-[node name="Arrow" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Cheats" unique_id=100825024 instance=ExtResource("5_3xsyx")]
-layout_mode = 0
-offset_left = 900.0
-offset_right = 943.0
-
-[node name="Fullscreen" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=531943641]
-unique_name_in_owner = true
+[node name="Controls" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1160562399]
 layout_mode = 2
-theme_type_variation = &"ToggleButton"
-toggle_mode = true
-text = "fullscreen: off"
+text = "controls"
 alignment = 0
 
-[node name="Vsync" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=271709814]
-unique_name_in_owner = true
+[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=2142123064]
 layout_mode = 2
-theme_type_variation = &"ToggleButton"
-toggle_mode = true
-text = "vsync: off"
+text = "save settings"
 alignment = 0
 
-[node name="Touch" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1413440157]
-unique_name_in_owner = true
+[node name="Debug" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=741436619]
 layout_mode = 2
-theme_type_variation = &"ToggleButton"
-toggle_mode = true
-text = "touch controls: off"
+text = "debug settings"
 alignment = 0
-
-[node name="RestartKey" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1939248948]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"ToggleButton"
-toggle_mode = true
-text = "r to restart: off"
-alignment = 0
-
-[node name="SaveInLevel" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=472504436]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"ToggleButton"
-toggle_mode = true
-text = "save inside level: off"
-alignment = 0
-
-[node name="SaveSpeed" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=483443534]
-layout_mode = 2
-focus_mode = 2
-mouse_filter = 0
-text = "autosave speed"
-
-[node name="SaveSpeedSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/SaveSpeed" unique_id=389701017]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 700.0
-offset_right = 842.0
-offset_bottom = 81.0
-focus_mode = 1
-max_value = 10000.0
-rounded = true
-alignment = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/SaveSpeed/SaveSpeedSpinBox" unique_id=790592582]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 13.0
-offset_top = -36.5
-offset_right = 128.0
-offset_bottom = 36.5
-grow_horizontal = 0
-grow_vertical = 2
-text = "secs"
-
-[node name="Source" type="LinkButton" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1854103576]
-layout_mode = 2
-focus_mode = 2
-text = "view source"
-underline = 2
-uri = "https://github.com/itstntcraft123/small-guy-big-guy"
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Source" unique_id=1052529247]
-texture_filter = 1
-layout_mode = 0
-offset_left = 886.0
-offset_top = 22.5
-offset_right = 938.0
-offset_bottom = 74.5
-texture = ExtResource("5_dhn0l")
-
-[node name="Debug" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1568388223]
-unique_name_in_owner = true
-layout_mode = 2
-text = "debug options"
-alignment = 0
-
-[node name="Arrow" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Debug" unique_id=1887470087 instance=ExtResource("5_3xsyx")]
-layout_mode = 0
-offset_left = 900.0
-offset_right = 943.0
-
-[node name="Backups" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=450569297]
-unique_name_in_owner = true
-layout_mode = 2
-text = "backups"
-alignment = 0
-
-[node name="Arrow" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu/Backups" unique_id=1582219137 instance=ExtResource("5_3xsyx")]
-layout_mode = 0
-offset_left = 900.0
-offset_right = 943.0
 
 [node name="Back" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=56632280]
 layout_mode = 2
