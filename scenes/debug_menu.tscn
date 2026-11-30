@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="3_unqbv"]
 
 [node name="DebugMenu" type="MarginContainer" unique_id=1044473709]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -18,7 +19,7 @@ layout_mode = 2
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=1268723800]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
-text = "Debug Options"
+text = "Debug Toggles"
 
 [node name="SelectMenu" parent="VBoxContainer" unique_id=543663428 instance=ExtResource("3_unqbv")]
 layout_mode = 2
