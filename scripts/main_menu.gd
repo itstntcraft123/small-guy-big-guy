@@ -18,6 +18,7 @@ func _play_intro() -> void:
 	var menu: Control = $MarginContainer/VBoxContainer/SelectMenu
 	var buttons: Array[Control] = [
 		menu.get_node("Play"),
+		menu.get_node("LevelSelect"),
 		menu.get_node("Options"), 
 		menu.get_node("Quit"),
 	]
