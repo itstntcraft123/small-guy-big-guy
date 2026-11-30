@@ -5,9 +5,12 @@ extends Control
 @export var dev_cheats: PackedScene
 
 func _input(event: InputEvent) -> void:
-	%ScrollContainer.follow_focus = true
-	if event is InputEventMouseMotion:
-		%ScrollContainer.follow_focus = false
+	#%ScrollContainer.follow_focus = true
+	#if event is InputEventMouseMotion:
+		#%ScrollContainer.follow_focus = false
+	if event.is_action_pressed("ui_cancel") and not _closing and %Back.visible:
+		get_viewport().set_input_as_handled()
+		_exit_with_iris(%Back)
 
 func exit() -> void:
 	Save.save_cfg()
@@ -72,8 +75,20 @@ func _on_select_menu_button_selected(item: Control) -> void:
 			add_child(backups.instantiate())
 			$MarginContainer.hide()
 		"Back":
-			exit()
+			_exit_with_iris(item)
 	_refresh_settings()
+
+var _closing := false
+func _exit_with_iris(button: Control) -> void:
+	if _closing:
+		return
+	_closing = true
+	IrisTransition.play_text(
+		IrisTransition.origin_for(button),
+		"main menu", 
+		exit, 
+		get_tree()
+	)
 
 func _is_fullscreen() -> bool:
 	var mode = DisplayServer.window_get_mode()
