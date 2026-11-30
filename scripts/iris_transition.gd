@@ -65,7 +65,7 @@ func _process(_delta: float) -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	layer = 1
+	layer = 100
 	_color = COLORS.pick_random()
 	
 	var shader := Shader.new()
