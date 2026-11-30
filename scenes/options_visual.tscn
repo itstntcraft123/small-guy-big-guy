@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://bvj7hflf3xxd"]
 
-[ext_resource type="Script" uid="uid://doykif72smtup" path="res://scripts/options_menu.gd" id="1_7pu2l"]
-[ext_resource type="PackedScene" uid="uid://io2cdsjc7ao6" path="res://scenes/debug_menu.tscn" id="2_5iif5"]
-[ext_resource type="PackedScene" uid="uid://bia54xe3r51ev" path="res://scenes/backups.tscn" id="3_u41kf"]
-[ext_resource type="PackedScene" uid="uid://d232qdsn1jvl0" path="res://scenes/dev_cheats.tscn" id="4_nurvs"]
+[ext_resource type="Script" uid="uid://b121nfsig5yhd" path="res://scenes/options_visual.gd" id="1_pj4ov"]
 [ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="5_wjxwp"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="6_q7h61"]
 
@@ -14,10 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_7pu2l")
-debug_options = ExtResource("2_5iif5")
-backups = ExtResource("3_u41kf")
-dev_cheats = ExtResource("4_nurvs")
+script = ExtResource("1_pj4ov")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1044473709]
 layout_mode = 1
