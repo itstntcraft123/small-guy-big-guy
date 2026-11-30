@@ -5,6 +5,7 @@ extends Control
 @export var button_slide_time := 1.0
 @export var button_stagger := 0.3
 @export var button_delay := 0.1
+@export var level_select_scene: PackedScene
 
 func _ready() -> void:
 	$Version.text = "v" + ProjectSettings.get_setting("application/config/version", "1.0.1")
@@ -58,6 +59,9 @@ func _on_select_menu_button_selected(item: Control) -> void:
 	match item.name:
 		"Play":
 			Gamemgr.load_current_level()
+		"LevelSelect":
+			add_child(level_select_scene.instantiate())
+			$MarginContainer.hide()
 		"Options":
 			add_child(options_menu.instantiate())
 			$MarginContainer.hide()
