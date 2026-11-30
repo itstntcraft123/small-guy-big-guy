@@ -69,7 +69,8 @@ func _on_options_list_button_selected(item: Control) -> void:
 		"Back":
 			exit()
 		"Load":
-			pass
+			if index < backups_list.size():
+				Save.load_backup(backups_list[index])
 		"Create":
 			add_child(new_backup_scene.instantiate())
 			$MarginContainer.hide()

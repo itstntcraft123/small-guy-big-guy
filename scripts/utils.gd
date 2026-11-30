@@ -74,6 +74,23 @@ func write_zip_from_file(zip: ZIPPacker, full_path: String, condition: bool = tr
 	write_zip(zip, full_path.split("/")[-1], bytes, condition)
 	return true
 
+func read_zip_to_file(zip: ZIPReader, full_path: String, condition: bool = true) -> void:
+	if !condition:
+		return
+	
+	var bytes := zip.read_file(full_path.split("/")[-1])
+	if bytes.is_empty():
+		return
+	
+	var file := FileAccess.open(full_path, FileAccess.WRITE)
+	if file == null:
+		push_error("FileAccess open file ", full_path, " for write failed ", FileAccess.get_open_error())
+		return
+	
+	var result := file.store_buffer(bytes)
+	if !result:
+		push_error("FileAccess store buffer to ", full_path, " failed ", FileAccess.get_open_error())
+
 func configfile_to_dict(config: ConfigFile, section: String) -> Dictionary:
 	var data := {}
 	for key in config.get_section_keys(section):

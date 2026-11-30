@@ -14,6 +14,8 @@ func _on_data_list_button_selected(item: Control) -> void:
 			Utils.set_settings_state(%DataList/Config, "config", item.button_pressed)
 		"Progress":
 			Utils.set_settings_state(%DataList/Progress, "game progress", item.button_pressed)
+			%DataList/LevelData.disabled = !item.button_pressed
+			Utils.set_settings_state(%DataList/LevelData, "current level progress", item.button_pressed)
 		"LevelData":
 			Utils.set_settings_state(%DataList/LevelData, "current level progress", item.button_pressed)
 

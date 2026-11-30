@@ -27,7 +27,7 @@ func save_game() -> void:
 func load_game() -> void:
 	var data := get_game_save()
 	for key in data:
-		var node := get_node(key)
+		var node := get_node_or_null(key)
 		if node != null:
 			node.load_dict(data[key])
 
@@ -130,7 +130,7 @@ func create_backup(backup_name: String, config: bool = true, game: bool = true, 
 	
 	config = Utils.write_zip_from_file(zip, CONFIG_PATH, config)
 	game = Utils.write_zip_from_file(zip, SAVE_PATH, game)
-	level = Utils.write_zip_from_file(zip, LEVEL_PATH, level)
+	level = Utils.write_zip_from_file(zip, LEVEL_PATH, game and level)
 	
 	var cfg := ConfigFile.new()
 	var data := {
@@ -138,7 +138,7 @@ func create_backup(backup_name: String, config: bool = true, game: bool = true, 
 		"unix": time,
 		"config": config,
 		"game": game,
-		"level": level
+		"level": game and level
 	}
 	for key in data:
 		cfg.set_value("Metadata", key, data[key])
@@ -183,6 +183,21 @@ func list_backups() -> Array[Dictionary]:
 	
 	result.sort_custom(func(a, b): return a.unix > b.unix)
 	return result
+
+func load_backup(metadata: Dictionary) -> void:
+	var abs_path: String = BACKUPS_DIR + metadata["filename"]
+	var reader := ZIPReader.new()
+	var result := reader.open(abs_path)
+	if result != OK:
+		push_error("ZIPReader open ", abs_path, " failed ", result)
+	Utils.read_zip_to_file(reader, CONFIG_PATH, metadata.get("config"))
+	Utils.read_zip_to_file(reader, SAVE_PATH, metadata.get("game"))
+	Utils.read_zip_to_file(reader, LEVEL_PATH, metadata.get("game") and metadata.get("level"))
+	if metadata.get("config"):
+		load_cfg()
+	if metadata.get("game") or (metadata.get("game") and metadata.get("level")):
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 # Migration (Small Guy Big Guy -> small guy BIG GUY)
 func try_migration() -> void:
