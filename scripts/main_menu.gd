@@ -59,7 +59,7 @@ func _play_intro() -> void:
 func _on_select_menu_button_selected(item: Control) -> void:
 	match item.name:
 		"Play":
-			Gamemgr.start()
+			_play_with_iris(item)
 		"LevelSelect":
 			add_child(level_select_scene.instantiate())
 			$MarginContainer.hide()
@@ -71,6 +71,19 @@ func _on_select_menu_button_selected(item: Control) -> void:
 				get_tree().change_scene_to_file("res://scenes/quit_screen.tscn")
 			else:
 				get_tree().quit()
+
+var _starting := false
+
+func _play_with_iris(button: Control) -> void:
+	if _starting:
+		return
+	_starting = true
+	
+	var rect := button.get_global_rect()
+	var from := get_viewport().get_mouse_position()
+	if not rect.has_point(from):
+		from = rect.get_center()
+	IrisTransition.play(from, Gamemgr.load_current_level, get_tree(), 0)
 
 func unhide() -> void:
 	$MarginContainer.show()

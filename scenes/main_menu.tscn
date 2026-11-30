@@ -54,7 +54,7 @@ layout_mode = 2
 text = "options"
 alignment = 0
 
-[node name="Arrow" parent="MarginContainer/VBoxContainer/SelectMenu/Options" unique_id=100825024 instance=ExtResource("5_8ln24")]
+[node name="Arrow" parent="MarginContainer/VBoxContainer/SelectMenu/Options" unique_id=1223722853 instance=ExtResource("5_8ln24")]
 layout_mode = 1
 offset_right = 1009.0
 offset_bottom = 73.0
