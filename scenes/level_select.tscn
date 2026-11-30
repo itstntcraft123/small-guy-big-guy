@@ -27,12 +27,12 @@ theme_override_constants/separation = 24
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=373337666]
 layout_mode = 2
-theme_override_constants/separation = 400
+theme_override_constants/separation = 340
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1031021114]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
-text = "level select"
+text = "level selection"
 
 [node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2117241744]
 layout_mode = 2
