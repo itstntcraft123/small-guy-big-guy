@@ -31,9 +31,11 @@ var _label: Label
 var _color: Color
 var _target: Node2D
 
-static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTree, target: Node2D, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
+var _preview_offset := 1
+
+static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTree, preview_offset := 1, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
 	var t := IrisTransition.new()
-	t._target = target
+	t._preview_offset = preview_offset
 	tree.root.add_child(t)
 	t._run(from_screen_pos, change_level, expand_time, hold_time, shrink_time)
 
@@ -94,7 +96,7 @@ func _run(from_pos: Vector2, change_level: Callable, expand_time: float, hold_ti
 	change_level.call()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_label.text = "level %d / %d" % [Gamemgr.level + LEVEL_OFFSET, TOTAL_LEVELS]
+	_label.text = "level %d / %d" % [Gamemgr.level + _preview_offset, TOTAL_LEVELS]
 	_label.show()
 	await get_tree().create_timer(hold_time).timeout
 	
