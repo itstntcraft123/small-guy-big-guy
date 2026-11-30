@@ -51,8 +51,8 @@ theme_override_fonts/font = ExtResource("4_heu5o")
 text = "if you get softlocked
 esc -> restart
 or
-esc -> options -> r to restart"
+esc -> options -> controls -> r to restart"
 horizontal_alignment = 1
 
 [node name="Portal" parent="." index="11" unique_id=1527810771 instance=ExtResource("5_s45gt")]
-position = Vector2(563, 80)
+position = Vector2(627, 80)
