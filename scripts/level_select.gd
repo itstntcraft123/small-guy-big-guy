@@ -8,8 +8,8 @@ var page := 0
 var locked := false
 
 @onready var grid: GridContainer = $MarginContainer/VBoxContainer/Grid
-@onready var prev_btn: Button = $MarginContainer/VBoxContainer/Header/Previous
-@onready var next_btn: Button = $MarginContainer/VBoxContainer/Header/Next
+@onready var prev_btn: Button = $MarginContainer/VBoxContainer/HBoxContainer/Header/Previous
+@onready var next_btn: Button = $MarginContainer/VBoxContainer/HBoxContainer/Header/Next
 @onready var back_btn: Button = $MarginContainer/VBoxContainer/Back
 
 func _ready() -> void:

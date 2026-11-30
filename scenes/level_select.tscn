@@ -23,21 +23,28 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1299860569]
 layout_mode = 2
+theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1031021114]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=373337666]
+layout_mode = 2
+theme_override_constants/separation = 400
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1031021114]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
 text = "level select"
 
-[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2117241744]
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2117241744]
 layout_mode = 2
 alignment = 2
 
-[node name="Previous" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=2005862357]
+[node name="Previous" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Header" unique_id=2005862357]
 layout_mode = 2
+text = "< "
 
-[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=269164680]
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Header" unique_id=269164680]
 layout_mode = 2
+text = " >"
 
 [node name="Grid" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1316496899]
 layout_mode = 2
