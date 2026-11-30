@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ttt24dqet7mf"]
+
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_3shnc"]
+[ext_resource type="Script" uid="uid://c67fc6fqiw23" path="res://scripts/level_select.gd" id="2_p0wlc"]
+
+[node name="LevelSelect" type="Control" unique_id=638996822]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3shnc")
+script = ExtResource("2_p0wlc")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=55953876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1299860569]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1031021114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "level select"
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2117241744]
+layout_mode = 2
+alignment = 2
+
+[node name="Previous" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=2005862357]
+layout_mode = 2
+
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=269164680]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1316496899]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1627564790]
+layout_mode = 2
+text = "back"
+alignment = 0
