@@ -1,9 +1,7 @@
 extends MarginContainer
 
 func exit() -> void:
-	$"../MarginContainer".show()
-	$"../%Debug".grab_focus()
-	get_parent().refresh_visible()
+	get_parent().unhide()
 	queue_free()
 
 func _ready() -> void:
