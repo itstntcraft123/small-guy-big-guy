@@ -16,9 +16,19 @@ func _ready() -> void:
 	grid.columns = COLUMNS
 	prev_btn.pressed.connect(func(): _set_page(page - 1))
 	next_btn.pressed.connect(func(): _set_page(page + 1))
-	back_btn.pressed.connect(close)
+	back_btn.pressed.connect(_close_with_iris)
 	_build_page()
-	
+
+func _close_with_iris() -> void:
+	if locked:
+		return
+	locked = true
+	IrisTransition.play_text(
+		IrisTransition.origin_for(back_btn),
+		"main menu", 
+		close, 
+		get_tree()
+	)
 
 func _set_page(p: int) -> void:
 	page = clampi(p, 0, (TOTAL_LEVELS - 1) / PER_PAGE)
@@ -70,4 +80,4 @@ func close() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not locked:
 		get_viewport().set_input_as_handled()
-		close()
+		_close_with_iris()
