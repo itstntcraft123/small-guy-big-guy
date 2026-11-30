@@ -26,6 +26,8 @@ func _on_select_menu_button_selected(item: Control) -> void:
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 			else:
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+		"Back":
+			close()
 
 func _is_fullscreen() -> bool:
 	var mode = DisplayServer.window_get_mode()
