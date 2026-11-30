@@ -61,11 +61,9 @@ func _on_select_menu_button_selected(item: Control) -> void:
 		"Play":
 			_play_with_iris(item)
 		"LevelSelect":
-			add_child(level_select_scene.instantiate())
-			$MarginContainer.hide()
+			_go_to_overlay(item, "level selection", level_select_scene)
 		"Options":
-			add_child(options_menu.instantiate())
-			$MarginContainer.hide()
+			_go_to_overlay(item, "options", options_menu)
 		"Quit":
 			if OS.has_feature("web"):
 				get_tree().change_scene_to_file("res://scenes/quit_screen.tscn")
@@ -84,6 +82,16 @@ func _play_with_iris(button: Control) -> void:
 	if not rect.has_point(from):
 		from = rect.get_center()
 	IrisTransition.play(from, Gamemgr.load_current_level, get_tree(), 0)
+
+func _go_to_overlay(button: Control, text: String, scene: PackedScene) -> void:
+	if _starting:
+		return
+	_starting = true
+	IrisTransition.play_text(IrisTransition.origin_for(button), text, func():
+		add_child(scene.instantiate())
+		$MarginContainer.hide()
+		_starting = false
+		, get_tree())
 
 func unhide() -> void:
 	$MarginContainer.show()

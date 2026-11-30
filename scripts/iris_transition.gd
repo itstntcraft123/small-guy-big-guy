@@ -39,6 +39,26 @@ static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTr
 	tree.root.add_child(t)
 	t._run(from_screen_pos, change_level, expand_time, hold_time, shrink_time)
 
+var _custom_text := ""
+
+static func play_text(from_screen_pos: Vector2, text: String, change_scene: Callable, tree: SceneTree, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
+	var t := IrisTransition.new()
+	t._custom_text = text
+	tree.root.add_child(t)
+	t._run(from_screen_pos, change_scene, expand_time, hold_time, shrink_time)
+	
+
+static func origin_for(button: Control) -> Vector2:
+	var rect := button.get_global_rect()
+	var mouse := button.get_viewport().get_mouse_position()
+	return mouse if rect.has_point(mouse) else rect.get_center()
+	
+
+func _text() -> String:
+	if _custom_text != "":
+		return _custom_text
+	return "level %d / %d" % [Gamemgr.level + _preview_offset + LEVEL_OFFSET, TOTAL_LEVELS]
+
 func _process(_delta: float) -> void:
 	if is_instance_valid(_target):
 		_mat.set_shader_parameter("center", _target.get_global_transform_with_canvas().origin)
@@ -96,7 +116,7 @@ func _run(from_pos: Vector2, change_level: Callable, expand_time: float, hold_ti
 	change_level.call()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_label.text = "level %d / %d" % [Gamemgr.level + _preview_offset, TOTAL_LEVELS]
+	_label.text = _text()
 	_label.show()
 	await get_tree().create_timer(hold_time).timeout
 	
