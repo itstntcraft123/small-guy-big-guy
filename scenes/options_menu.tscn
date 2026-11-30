@@ -3,6 +3,10 @@
 [ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_ijpji"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="1_liyum"]
 [ext_resource type="Script" uid="uid://doykif72smtup" path="res://scripts/options_menu.gd" id="2_hm4m4"]
+[ext_resource type="PackedScene" uid="uid://bvj7hflf3xxd" path="res://scenes/options_visual.tscn" id="2_k61yy"]
+[ext_resource type="PackedScene" uid="uid://dn8hwfawg2u2r" path="res://scenes/options_controls.tscn" id="3_7txom"]
+[ext_resource type="PackedScene" uid="uid://c0roryvgxna5m" path="res://scenes/options_save.tscn" id="4_binsn"]
+[ext_resource type="PackedScene" uid="uid://5lkwwvoturgp" path="res://scenes/options_debug.tscn" id="5_2f1bn"]
 
 [node name="OptionsMenu" type="Control" unique_id=221413966]
 layout_mode = 3
@@ -12,6 +16,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_hm4m4")
+visual_page = ExtResource("2_k61yy")
+controls_page = ExtResource("3_7txom")
+save_page = ExtResource("4_binsn")
+debug_page = ExtResource("5_2f1bn")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1044473709]
 layout_mode = 1
