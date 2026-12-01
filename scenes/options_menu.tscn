@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dn8hwfawg2u2r" path="res://scenes/options_controls.tscn" id="3_7txom"]
 [ext_resource type="PackedScene" uid="uid://c0roryvgxna5m" path="res://scenes/options_save.tscn" id="4_binsn"]
 [ext_resource type="PackedScene" uid="uid://5lkwwvoturgp" path="res://scenes/options_debug.tscn" id="5_2f1bn"]
+[ext_resource type="PackedScene" uid="uid://c358ma2blmwr7" path="res://scenes/arrow.tscn" id="5_3xsyx"]
 
 [node name="OptionsMenu" type="Control" unique_id=221413966]
 layout_mode = 3
@@ -30,63 +31,62 @@ offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_ijpji")
-theme_override_constants/margin_left = 40
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1374439801]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2011689184]
-layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1268723800]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1268723800]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
 text = "Options"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1088985844]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 400)
-layout_mode = 2
-follow_focus = true
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1377343716]
-layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-
-[node name="SelectMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer" unique_id=543663428 instance=ExtResource("1_liyum")]
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer" unique_id=543663428 instance=ExtResource("1_liyum")]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Visual" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1932517012]
+[node name="Visual" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=1932517012]
 layout_mode = 2
-text = "visual settings"
+text = "video options"
 alignment = 0
 
-[node name="Controls" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=1160562399]
+[node name="Arrow" parent="MarginContainer/VBoxContainer/SelectMenu/Visual" unique_id=100825024 instance=ExtResource("5_3xsyx")]
+layout_mode = 1
+offset_right = 1009.0
+offset_bottom = 73.0
+
+[node name="Controls" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=1160562399]
 layout_mode = 2
 text = "controls"
 alignment = 0
 
-[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=2142123064]
+[node name="Arrow" parent="MarginContainer/VBoxContainer/SelectMenu/Controls" unique_id=480004794 instance=ExtResource("5_3xsyx")]
+layout_mode = 1
+offset_right = 1009.0
+offset_bottom = 73.0
+
+[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=2142123064]
 layout_mode = 2
-text = "save settings"
+text = "save options"
 alignment = 0
 
-[node name="Debug" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=741436619]
+[node name="Arrow" parent="MarginContainer/VBoxContainer/SelectMenu/Save" unique_id=1220874969 instance=ExtResource("5_3xsyx")]
+layout_mode = 1
+offset_right = 1009.0
+offset_bottom = 73.0
+
+[node name="Debug" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=741436619]
 layout_mode = 2
-text = "debug settings"
+text = "debug options"
 alignment = 0
 
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" unique_id=56632280]
+[node name="Arrow" parent="MarginContainer/VBoxContainer/SelectMenu/Debug" unique_id=362456393 instance=ExtResource("5_3xsyx")]
+layout_mode = 1
+offset_right = 1009.0
+offset_bottom = 73.0
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=56632280]
 layout_mode = 2
 text = "back"
 alignment = 0
 
-[connection signal="button_selected" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/SelectMenu" to="." method="_on_select_menu_button_selected"]
+[connection signal="button_selected" from="MarginContainer/VBoxContainer/SelectMenu" to="." method="_on_select_menu_button_selected"]

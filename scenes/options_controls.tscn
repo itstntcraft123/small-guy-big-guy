@@ -37,7 +37,7 @@ theme_override_constants/margin_bottom = 0
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1268723800]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
-text = "Options"
+text = "Controls"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1088985844]
 unique_name_in_owner = true
