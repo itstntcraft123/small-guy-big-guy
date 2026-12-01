@@ -31,6 +31,7 @@ func _close_with_iris() -> void:
 	)
 
 func _set_page(p: int) -> void:
+	@warning_ignore("integer_division")
 	page = clampi(p, 0, (TOTAL_LEVELS - 1) / PER_PAGE)
 	_build_page()
 

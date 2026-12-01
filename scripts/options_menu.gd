@@ -34,7 +34,10 @@ func _on_select_menu_button_selected(item: Control) -> void:
 		"Debug":
 			_open(debug_page, item)
 		"Back":
-			_exit_with_iris(item)
+			if get_parent().name == &"MainMenu":
+				_exit_with_iris(item)
+			else:
+				exit()
 		
 func _open(scene: PackedScene, button: Control) -> void:
 	_last_button = button
