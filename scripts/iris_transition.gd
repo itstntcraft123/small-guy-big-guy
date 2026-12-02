@@ -34,6 +34,9 @@ var _target: Node2D
 var _preview_offset := 1
 
 static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTree, preview_offset := 0, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
+	if not Settings.level_transitions:
+		change_level.call()
+		return
 	var t := IrisTransition.new()
 	t._preview_offset = preview_offset
 	tree.root.add_child(t)
@@ -42,6 +45,9 @@ static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTr
 var _custom_text := ""
 
 static func play_text(from_screen_pos: Vector2, text: String, change_scene: Callable, tree: SceneTree, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
+	if not Settings.menu_transitions:
+		change_scene.call()
+		return
 	var t := IrisTransition.new()
 	t._custom_text = text
 	tree.root.add_child(t)

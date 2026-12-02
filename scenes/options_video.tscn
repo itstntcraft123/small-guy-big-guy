@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bvj7hflf3xxd"]
 
-[ext_resource type="Script" uid="uid://b121nfsig5yhd" path="res://scripts/options_visual.gd" id="1_pj4ov"]
-[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="5_wjxwp"]
-[ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="6_q7h61"]
+[ext_resource type="Script" uid="uid://b121nfsig5yhd" path="res://scripts/options_visual.gd" id="1_ixoqd"]
+[ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="2_sx3pn"]
+[ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="3_e7ylg"]
 
 [node name="OptionsMenu" type="Control" unique_id=221413966]
 layout_mode = 3
@@ -11,7 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_pj4ov")
+script = ExtResource("1_ixoqd")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1044473709]
 layout_mode = 1
@@ -21,7 +21,7 @@ anchor_bottom = 1.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("5_wjxwp")
+theme = ExtResource("2_sx3pn")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1374439801]
 layout_mode = 2
@@ -31,7 +31,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 96
 text = "Video Options"
 
-[node name="SelectMenu" parent="MarginContainer/VBoxContainer" unique_id=543663428 instance=ExtResource("6_q7h61")]
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer" unique_id=543663428 instance=ExtResource("3_e7ylg")]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -49,6 +49,22 @@ layout_mode = 2
 theme_type_variation = &"ToggleButton"
 toggle_mode = true
 text = "vsync: off"
+alignment = 0
+
+[node name="MenuTransitions" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=1050320476]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ToggleButton"
+toggle_mode = true
+text = "menu transitions: off"
+alignment = 0
+
+[node name="LevelTransitions" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=1694189406]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ToggleButton"
+toggle_mode = true
+text = "level transitions: off"
 alignment = 0
 
 [node name="Back" type="Button" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=56632280]

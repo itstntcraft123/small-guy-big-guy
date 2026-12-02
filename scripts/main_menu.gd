@@ -23,6 +23,10 @@ func _play_intro() -> void:
 		menu.get_node("Quit"),
 	]
 	
+	if not Settings.menu_transitions:
+		buttons[0].grab_focus()
+		return
+	
 	for b in buttons:
 		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.focus_mode = Control.FOCUS_NONE

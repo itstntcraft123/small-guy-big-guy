@@ -13,6 +13,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	Utils.set_settings_state(%Fullscreen, "fullscreen", _is_fullscreen())
 	Utils.set_settings_state(%Vsync, "vsync", DisplayServer.window_get_vsync_mode())
+	Utils.set_settings_state(%MenuTransitions, "menu transitions", Settings.menu_transitions)
+	Utils.set_settings_state(%LevelTransitions, "level transitions", Settings.level_transitions)
 	
 func _on_select_menu_button_selected(item: Control) -> void:
 	match item.name:
@@ -26,6 +28,10 @@ func _on_select_menu_button_selected(item: Control) -> void:
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 			else:
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+		"LevelTransitions":
+			Settings.level_transitions = item.button_pressed
+		"MenuTransitions":
+			Settings.menu_transitions = item.button_pressed
 		"Back":
 			close()
 
