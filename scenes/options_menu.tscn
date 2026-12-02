@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://doesdkf2iqydn" path="res://themes/theme.tres" id="1_ijpji"]
 [ext_resource type="PackedScene" uid="uid://ct5i5yruxnpg" path="res://scenes/select_menu.tscn" id="1_liyum"]
 [ext_resource type="Script" uid="uid://doykif72smtup" path="res://scripts/options_menu.gd" id="2_hm4m4"]
-[ext_resource type="PackedScene" uid="uid://bvj7hflf3xxd" path="res://scenes/options_visual.tscn" id="2_k61yy"]
+[ext_resource type="PackedScene" uid="uid://bvj7hflf3xxd" path="res://scenes/options_video.tscn" id="2_k61yy"]
 [ext_resource type="PackedScene" uid="uid://dn8hwfawg2u2r" path="res://scenes/options_controls.tscn" id="3_7txom"]
 [ext_resource type="PackedScene" uid="uid://c0roryvgxna5m" path="res://scenes/options_save.tscn" id="4_binsn"]
 [ext_resource type="PackedScene" uid="uid://5lkwwvoturgp" path="res://scenes/options_debug.tscn" id="5_2f1bn"]
