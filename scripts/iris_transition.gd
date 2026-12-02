@@ -33,7 +33,7 @@ var _target: Node2D
 
 var _preview_offset := 1
 
-static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTree, preview_offset := 1, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
+static func play(from_screen_pos: Vector2, change_level: Callable, tree: SceneTree, preview_offset := 0, expand_time := 0.7, hold_time := 1.0, shrink_time := 0.7) -> void:
 	var t := IrisTransition.new()
 	t._preview_offset = preview_offset
 	tree.root.add_child(t)
