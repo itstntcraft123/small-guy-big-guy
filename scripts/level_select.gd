@@ -16,11 +16,14 @@ var locked := false
 @onready var back_btn: Button = $MarginContainer/VBoxContainer/Back
 
 func _ready() -> void:
+	var rows := PER_PAGE / COLUMNS
+	grid.custom_minimum_size.y = rows * CELL + (rows - 1) * V_GAP
+	
 	grid.columns = COLUMNS
 	grid.add_theme_constant_override("h_separation", H_GAP)
 	grid.add_theme_constant_override("v_separation", V_GAP)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	prev_btn.pressed.connect(func(): _set_page(page - 1))
 	next_btn.pressed.connect(func(): _set_page(page + 1))
 	back_btn.pressed.connect(_close_with_iris)
