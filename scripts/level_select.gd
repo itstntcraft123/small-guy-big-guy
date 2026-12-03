@@ -1,8 +1,11 @@
 extends Control
 
 const COLUMNS := 5
-const PER_PAGE := 25
+const PER_PAGE := 15
 const TOTAL_LEVELS := 50
+const CELL := 96 # box size (pixels)
+const H_GAP := 64
+const V_GAP := 16
 
 var page := 0
 var locked := false
@@ -14,6 +17,10 @@ var locked := false
 
 func _ready() -> void:
 	grid.columns = COLUMNS
+	grid.add_theme_constant_override("h_separation", H_GAP)
+	grid.add_theme_constant_override("v_separation", V_GAP)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	prev_btn.pressed.connect(func(): _set_page(page - 1))
 	next_btn.pressed.connect(func(): _set_page(page + 1))
 	back_btn.pressed.connect(_close_with_iris)
@@ -43,17 +50,32 @@ func _build_page() -> void:
 	for n in range(first, last + 1):
 		var b := Button.new()
 		b.text = str(n)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(CELL, CELL)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(_on_level_pressed.bind(n, b))
 		grid.add_child(b)
+		
+		b.add_theme_stylebox_override("normal", _make_box("#FFFFFF00", "white"))
+		b.add_theme_stylebox_override("hover", _make_box("#FFFFFF00", "#ffff00"))
+		b.add_theme_stylebox_override("pressed", _make_box("#FFFFFF00", "#ffb400"))
+		b.add_theme_stylebox_override("focus", _make_box("#FFFFFF00", "#ffff00"))
+		b.add_theme_stylebox_override("disabled", _make_box("#FFFFFF00", "#FFFFFF00"))
 		
 	prev_btn.disabled = page == 0
 	next_btn.disabled = last >= TOTAL_LEVELS
 	if grid.get_child_count() > 0:
 		grid.get_child(0).grab_focus.call_deferred()
 	
-		
+
+func _make_box(bg: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(0)
+	return sb
+
 func _on_level_pressed(n: int, button: Button) -> void:
 	if locked:
 		return
