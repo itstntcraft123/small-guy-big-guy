@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://uiyacadtofop"]
+
+[ext_resource type="Texture2D" uid="uid://dkph4srduro20" path="res://sprites/star.png" id="1_m2hq5"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ao8sq"]
+points = PackedVector2Array(-1, -11, 1, -11, 4, -5, 10, -5, 10, 0, 5, 4, 8, 11, 0, 8, -8, 11, -5, 4, -10, 0, -10, -5, -4, -5)
+
+[node name="Star" type="Area2D" unique_id=1656070418]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1892734571]
+texture_filter = 1
+texture = ExtResource("1_m2hq5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390209911]
+shape = SubResource("ConvexPolygonShape2D_ao8sq")
